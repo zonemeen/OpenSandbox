@@ -33,6 +33,8 @@ opensandbox-server --config /path/to/sandbox.toml
 
 The server listens on the `server.host` / `server.port` values from your TOML config.
 
+The Docker Compose example mounts the `server-state` volume at `/root/.opensandbox` so sandbox renewals and metadata updates survive server container replacement. If upgrading from the example without this volume, stop the old server and copy the contents of its `/root/.opensandbox` directory into the new volume before recreating the container.
+
 ## Authentication
 
 Authentication is enforced when `server.api_key` is set. All API endpoints (except `/health`, `/version`, `/docs`, `/redoc`, and `/openapi.json`) require the `OPEN-SANDBOX-API-KEY` header:

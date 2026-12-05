@@ -41,6 +41,14 @@ def test_compose_example_routes_proxy_through_host_mappings() -> None:
         assert expected_host_mapping in compose["services"][service_name]["extra_hosts"]
 
 
+def test_compose_example_persists_server_state() -> None:
+    compose_path = Path(__file__).resolve().parents[1] / "docker-compose.example.yaml"
+    compose = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+
+    assert "server-state" in compose.get("volumes", {})
+    assert "server-state:/root/.opensandbox" in compose["services"]["opensandbox-server"]["volumes"]
+
+
 def test_compose_example_pins_a_released_server_image() -> None:
     repo_root = Path(__file__).resolve().parents[2]
     compose = yaml.safe_load(

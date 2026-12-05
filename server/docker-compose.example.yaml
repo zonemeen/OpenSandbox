@@ -59,6 +59,7 @@ services:
       - "8090:8090"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - server-state:/root/.opensandbox
     configs:
       - source: opensandbox-config
         target: /etc/opensandbox/config.toml
@@ -80,3 +81,6 @@ services:
 networks:
   opensandbox-net:
     driver: bridge
+
+volumes:
+  server-state:
